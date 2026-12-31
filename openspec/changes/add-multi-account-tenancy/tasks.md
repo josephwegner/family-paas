@@ -25,7 +25,7 @@
 - [x] 4.2 Add workload Terraform that requests a non-exportable ACM certificate in `us-east-1` and outputs manual validation CNAME records without blocking the first apply.
 - [x] 4.3 Gate the CloudFront custom alias on explicit enablement after ACM issuance and output the external DNS CNAME target.
 - [x] 4.4 Document the two DNS models, owner-mediated validation and application CNAME workflow for external domains, self-service namespace claim/re-delegate/release and wildcard hosting for `heywegner.com`, naming-conflict review, and default CloudFront fallback.
-- [x] 4.5 Add `terraform/domains` in the platform account with the `heywegner.com` parent zone data source, one `family-paas-<tenant>-dns` role per tenant with condition-scoped single-label NS delegation permissions, reserved-name and multi-label `Deny` statements, central-bucket state, and role/zone outputs.
+- [x] 4.5 Add `terraform/domains` in the platform account with the `heywegner.com` parent zone data source, one `family-paas-<tenant>-dns` role per tenant with condition-scoped single-label NS delegation permissions, reserved-name and multi-label `Deny` statements, parent-zone read helpers including `GetHostedZone`, central-bucket state, and role/zone outputs.
 - [x] 4.6 Add Route 53 hosted-zone and record actions (tenant's own account), `kms:*`, and `scheduler:*` to the workload permission set; pass each tenant's DNS role ARN through `platform_role_arns`.
 - [x] 4.7 Document the cost expectations, identity/authorization boundary, platform-admin apply steps, and tenant onboarding handoff for `heywegner.com` namespaces.
 

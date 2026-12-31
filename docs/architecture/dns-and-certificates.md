@@ -66,7 +66,9 @@ role per tenant:
 - **Allowed:** `route53:ChangeResourceRecordSets` on the parent hosted zone for
   normalized record names matching `*.heywegner.com`, record type `NS`, and
   actions `CREATE`, `UPSERT`, and `DELETE`. Also `route53:ListResourceRecordSets`
-  on the parent zone and `route53:GetChange` on `change/*` to wait for `INSYNC`.
+  and `route53:GetHostedZone` on the parent zone (Terraform's `aws_route53_record`
+  reads the hosted zone during create/read), plus `route53:GetChange` on
+  `change/*` to wait for `INSYNC`.
 - **Denied:** record changes for platform-reserved names (`www`, `api`, `admin`,
   `mail` by default, configured in `terraform/domains`) and for any multi-label
   name under the parent (`*.*.heywegner.com`). Names can hold record sets of

@@ -61,7 +61,7 @@ locals {
           {
             Sid      = "ReadParentZone"
             Effect   = "Allow"
-            Action   = ["route53:ListResourceRecordSets"]
+            Action   = ["route53:ListResourceRecordSets", "route53:GetHostedZone"]
             Resource = local.parent_zone_arn
           },
           {

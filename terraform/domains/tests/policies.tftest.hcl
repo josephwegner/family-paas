@@ -90,9 +90,10 @@ run "tenant_dns_roles_are_scoped" {
     condition = anytrue([
       for statement in jsondecode(aws_iam_role_policy.tenant_dns["joe"].policy).Statement :
       try(statement.Sid, "") == "ReadParentZone" &&
-      try(contains(statement.Action, "route53:ListResourceRecordSets"), false)
+      try(contains(statement.Action, "route53:ListResourceRecordSets"), false) &&
+      try(contains(statement.Action, "route53:GetHostedZone"), false)
     ])
-    error_message = "The role must allow reading the parent zone to inspect delegations."
+    error_message = "The role must allow reading the parent zone and hosted zone details for Terraform's record resource."
   }
 
   assert {
