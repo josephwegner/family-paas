@@ -23,6 +23,7 @@ resource "aws_organizations_account" "member" {
 
   lifecycle {
     prevent_destroy = true
+    ignore_changes  = [role_name]
   }
 }
 
